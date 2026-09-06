@@ -4,15 +4,10 @@ import welltrack from '../assets/png/products/welltrack.png'
 import gamesTwenti from '../assets/png/products/games.png'
 import mita from '../assets/png/products/mita-test.png'
 import simaggot from '../assets/png/products/simaggot.png'
-import klirlogistik from '../assets/png/products/klirlogistik.png'
 import bemfsti from '../assets/png/products/bemfsti.png'
 import twentiLogo from '../assets/png/products/twenti-logo.png'
 import pjli from '../assets/png/products/pjli.png'
-import meracikopi from '../assets/png/products/meracikopi.png'
 import unocoffee from '../assets/png/products/unocoffee.png'
-// Dua proyek berikut tidak punya situs live, jadi gambarnya kartu repo GitHub.
-import asah from '../assets/png/products/asah.png'
-import apotek from '../assets/png/products/apotek.png'
 
 // Deskripsi proyek lama tetap memakai tulisan asli dari versi sebelumnya.
 // Yang baru hanya produk Twenti Studio yang belum pernah dimasukkan.
@@ -221,6 +216,8 @@ export const projectsData = [
         code: null,
         status: null,
     },
+    // Dinonaktifkan. Kalau dihidupkan lagi, importnya juga harus dikembalikan:
+    // import klirlogistik from '../assets/png/products/klirlogistik.png'
     // {
     //     id: 'klirlogistik',
     //     name: 'KlirLogistik',
