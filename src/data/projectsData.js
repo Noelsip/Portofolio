@@ -8,6 +8,7 @@ import bemfsti from '../assets/png/products/bemfsti.png'
 import twentiLogo from '../assets/png/products/twenti-logo.png'
 import pjli from '../assets/png/products/pjli.png'
 import unocoffee from '../assets/png/products/unocoffee.png'
+import khrenaLogo from '../assets/png/products/khrena-logo.svg'
 
 // Deskripsi proyek lama tetap memakai tulisan asli dari versi sebelumnya.
 // Yang baru hanya produk Twenti Studio yang belum pernah dimasukkan.
@@ -47,6 +48,29 @@ export const projectsData = [
         image: twentiLogo,
         imageFit: 'contain',
         demo: 'https://twenti.studio',
+        code: null,
+        status: null,
+    },
+    {
+        id: 'khrena',
+        name: 'Khrena',
+        kind: {
+            en: 'Esports Tournament Marketplace',
+            id: 'Marketplace Turnamen Esports',
+        },
+        context: 'Twenti Studio',
+        role: { en: 'Product Management & QA', id: 'Manajemen Produk & QA' },
+        scope: 'managed',
+        featured: true,
+        categories: ['produk', 'qa'],
+        desc: {
+            en: 'A marketplace where players and organisers discover, register for, and pay into esports tournaments across games like Valorant, Mobile Legends, and Counter-Strike 2. I set the product requirements for the registration and staged prize disbursement flow, then tested the payment path end to end before release.',
+            id: 'Marketplace tempat pemain dan penyelenggara menemukan, mendaftar, dan membayar turnamen esports lintas game seperti Valorant, Mobile Legends, dan Counter-Strike 2. Saya menyusun kebutuhan produk untuk alur pendaftaran dan pencairan hadiah bertahap, lalu menguji alur pembayarannya secara menyeluruh sebelum dirilis.',
+        },
+        tags: ['Product Requirement', 'Payment Flow QA', 'Tournament Rules'],
+        image: khrenaLogo,
+        imageFit: 'contain',
+        demo: 'https://khrena.com',
         code: null,
         status: null,
     },
