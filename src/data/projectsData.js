@@ -104,6 +104,44 @@ export const projectsData = [
         status: null,
     },
     {
+        // Nama, kind, dan konteks disesuaikan dengan situs yang sudah live:
+        // "Unocoffee Express, Kopi keliling Samarinda", fitur utamanya mencari
+        // rider terdekat plus menu. Sebelumnya masih tebakan saya.
+        id: 'unocoffee',
+        name: 'Unocoffee Express',
+        kind: {
+            en: 'Rider Locator & Digital Menu',
+            id: 'Rider Locator & Digital Menu',
+        },
+        context: {
+            en: 'Unocoffee Express, Samarinda',
+            id: 'Unocoffee Express, Samarinda',
+        },
+        role: { en: 'Product Discovery', id: 'Product Discovery' },
+        scope: null,
+        featured: true,
+        categories: ['produk'],
+        desc: {
+            en: 'A roaming coffee service where customers can see which rider is selling nearest to them and open the route. I helped map the operational problems happening on the ground and turn them into use cases, which became the basis for the software that was then built.',
+            id: 'Layanan kopi keliling yang pembelinya bisa melihat rider mana yang sedang berjualan paling dekat, lalu membuka rutenya. Saya membantu memetakan masalah operasional yang terjadi di lapangan dan menerjemahkannya menjadi use case, sebagai dasar perangkat lunak yang kemudian dibangun.',
+        },
+        contribution: {
+            en: [
+                'Mapped the operational problems happening on the ground for a roaming coffee service.',
+                'Turned those field problems into use cases that became the basis for the software built.',
+            ],
+            id: [
+                'Memetakan masalah operasional yang terjadi di lapangan untuk layanan kopi keliling ini.',
+                'Menerjemahkan masalah lapangan tersebut menjadi use case yang menjadi dasar perangkat lunak yang dibangun.',
+            ],
+        },
+        tags: ['Use Case Mapping', 'Requirement Analysis', 'Problem Discovery'],
+        image: unocoffee,
+        demo: 'https://unocoffee.id',
+        code: null,
+        status: null,
+    },
+    {
         // Deskripsi produk dari halaman normi.chat ("Dari obrolan jadi
         // rencana", dipanggil lewat @normi di grup). Periode dari Noel.
         id: 'normi-chat',
@@ -115,7 +153,7 @@ export const projectsData = [
         context: { en: 'Sep – Nov 2026', id: 'Sep – Nov 2026' },
         role: { en: 'Product Management & QA', id: 'Manajemen Produk & QA' },
         scope: 'managed',
-        featured: false,
+        featured: true,
         categories: ['produk', 'qa'],
         desc: {
             en: 'An AI assistant for group chats: members just mention @normi, and the reply lands in the shared chat so everyone reads the same answer. I shaped the product from requirements through user flow, managed the build so it stayed on plan and on schedule, and tested it before the public release.',
@@ -223,44 +261,6 @@ export const projectsData = [
         status: { en: '3rd Place', id: 'Juara 3' },
     },
     {
-        // Nama, kind, dan konteks disesuaikan dengan situs yang sudah live:
-        // "Unocoffee Express, Kopi keliling Samarinda", fitur utamanya mencari
-        // rider terdekat plus menu. Sebelumnya masih tebakan saya.
-        id: 'unocoffee',
-        name: 'Unocoffee Express',
-        kind: {
-            en: 'Rider Locator & Digital Menu',
-            id: 'Rider Locator & Digital Menu',
-        },
-        context: {
-            en: 'Unocoffee Express, Samarinda',
-            id: 'Unocoffee Express, Samarinda',
-        },
-        role: { en: 'Product Discovery', id: 'Product Discovery' },
-        scope: null,
-        featured: true,
-        categories: ['produk'],
-        desc: {
-            en: 'A roaming coffee service where customers can see which rider is selling nearest to them and open the route. I helped map the operational problems happening on the ground and turn them into use cases, which became the basis for the software that was then built.',
-            id: 'Layanan kopi keliling yang pembelinya bisa melihat rider mana yang sedang berjualan paling dekat, lalu membuka rutenya. Saya membantu memetakan masalah operasional yang terjadi di lapangan dan menerjemahkannya menjadi use case, sebagai dasar perangkat lunak yang kemudian dibangun.',
-        },
-        contribution: {
-            en: [
-                'Mapped the operational problems happening on the ground for a roaming coffee service.',
-                'Turned those field problems into use cases that became the basis for the software built.',
-            ],
-            id: [
-                'Memetakan masalah operasional yang terjadi di lapangan untuk layanan kopi keliling ini.',
-                'Menerjemahkan masalah lapangan tersebut menjadi use case yang menjadi dasar perangkat lunak yang dibangun.',
-            ],
-        },
-        tags: ['Use Case Mapping', 'Requirement Analysis', 'Problem Discovery'],
-        image: unocoffee,
-        demo: 'https://unocoffee.id',
-        code: null,
-        status: null,
-    },
-    {
         id: 'healthify',
         name: 'Healthify',
         kind: {
@@ -270,7 +270,7 @@ export const projectsData = [
         context: 'Twenti Studio',
         role: { en: 'Product Validation', id: 'Product Validation' },
         scope: 'built',
-        featured: true,
+        featured: false,
         categories: ['produk'],
         desc: {
             en: 'An assistant that checks health claims against thousands of scientific publications, so people can separate what is grounded from what is merely circulating. I set the product scope, shaped the claim verification flow, and tested its output before release.',
@@ -307,7 +307,7 @@ export const projectsData = [
             id: 'Product Validation & Development',
         },
         scope: 'built',
-        featured: true,
+        featured: false,
         categories: ['produk'],
         desc: {
             en: 'An income and expense tracker you run by typing a single sentence rather than filling in a long form. I designed the logging flow, set feature priorities for each version, and tested how accurately it recorded free form language.',
@@ -533,7 +533,7 @@ export const projectsData = [
         context: 'PJLI Foundation',
         role: { en: 'Quality Validation', id: 'Quality Validation' },
         scope: null,
-        featured: false,
+        featured: true,
         categories: ['qa', 'organisasi'],
         desc: {
             en: 'Supported the information design, content structure, and operational requirements of a website introducing the foundation’s marine protection programmes and activities. I verified the site’s functions against stakeholder needs, validated the content management and publishing flow, and tested navigation and usability before release.',

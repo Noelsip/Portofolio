@@ -4,12 +4,12 @@ import resume from '../assets/pdf/Noel_Sipayung_Resume-v2.pdf'
 // LanguageContext. Yang ditulis sebagai string biasa memang sama di kedua
 // bahasa, jadi tidak perlu dikembarkan.
 export const headerData = {
-    name: 'Noel Sipayung',
+    name: 'Noel Ericson Rapael Sipayung',
     shortName: 'Noel',
 
     // Tiap elemen jadi satu baris sendiri di hero, masing-masing dengan mask
     // reveal. Dipecah manual supaya tidak wrap sembarangan di layar sempit.
-    nameLines: ['Noel Sipayung'],
+    nameLines: ['Noel Ericson', 'Rapael Sipayung'],
 
     title: 'Product Manager, Quality Assurance & Software Engineer',
 
