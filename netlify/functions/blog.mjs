@@ -1,19 +1,24 @@
 // Jembatan antara situs dan API dev.to.
 //
-// Kenapa lewat fungsi, bukan langsung dari browser: DEVTO_API_KEY harus tetap
-// di server. Dengan key itu kita memakai /articles/me/published, jadi yang
-// tampil pasti artikel milik pemilik key dan pasti sudah terbit (draft tidak
-// akan pernah bocor ke situs), tanpa perlu menulis username di kode.
+// Sumber daftarnya endpoint publik /articles?username=..., yang hanya berisi
+// artikel yang sudah terbit, jadi draft tidak akan pernah bocor ke situs.
+// Sebelumnya dipakai /articles/me/published dengan DEVTO_API_KEY, tapi
+// endpoint itu mengembalikan daftar kosong padahal artikelnya sudah terbit,
+// sementara endpoint publik langsung memuatnya. Key tidak lagi wajib; kalau
+// DEVTO_API_KEY ada, tetap ikut dikirim.
+//
+// Lewat fungsi (bukan langsung dari browser) supaya respons bisa di-cache di
+// CDN Netlify dan bentuk datanya diseragamkan di satu tempat.
 //
 //   GET /api/blog         -> daftar ringkas semua artikel yang sudah terbit
 //   GET /api/blog/:slug   -> satu artikel lengkap dengan body_html
 //
-// Respons di-cache di CDN Netlify, jadi dev.to tidak dipanggil di setiap
-// kunjungan. Artikel baru muncul paling lambat sekitar CDN_TTL detik setelah
+// Artikel baru muncul paling lambat sekitar CDN_TTL detik setelah
 // diterbitkan, dan cache otomatis dibuang setiap kali situs di-deploy ulang.
 
 const API = 'https://dev.to/api'
-const CDN_TTL = 600 // 10 menit
+const USERNAME = process.env.DEVTO_USERNAME || 'noelsip'
+const CDN_TTL = 300 // 5 menit
 const CDN_STALE = 60 * 60 * 24 * 7 // boleh pakai versi lama seminggu kalau dev.to sedang down
 
 // API v1 Forem meminta header Accept ini.
@@ -31,12 +36,20 @@ function toTags(article) {
     return raw.map((tag) => String(tag).trim()).filter(Boolean)
 }
 
+// Artikel tanpa deskripsi diberi teks otomatis oleh dev.to ("A post by
+// <nama>"). Itu tidak menambah apa-apa di daftar, jadi dikosongkan.
+function cleanDescription(article) {
+    const text = (article.description || '').trim()
+    if (!text || /^A post by /.test(text)) return ''
+    return text
+}
+
 function summary(article) {
     return {
         id: article.id,
         slug: article.slug,
         title: article.title,
-        description: article.description || '',
+        description: cleanDescription(article),
         cover: article.cover_image || null,
         publishedAt: article.published_at,
         readingTime: article.reading_time_minutes || null,
@@ -72,9 +85,9 @@ function json(body, status, cacheable) {
 }
 
 async function devto(path, key) {
-    const res = await fetch(`${API}${path}`, {
-        headers: { Accept: ACCEPT, 'api-key': key },
-    })
+    const headers = { Accept: ACCEPT }
+    if (key) headers['api-key'] = key
+    const res = await fetch(`${API}${path}`, { headers })
     if (!res.ok) {
         const err = new Error(`dev.to ${path} -> ${res.status}`)
         err.status = res.status
@@ -85,17 +98,15 @@ async function devto(path, key) {
 
 export default async function handler(req, context) {
     const key = process.env.DEVTO_API_KEY
-    if (!key) {
-        console.error('DEVTO_API_KEY belum diset di environment Netlify')
-        return json({ error: 'not_configured' }, 500, false)
-    }
-
     const slug = context?.params?.slug
 
     try {
         // 1000 adalah batas per_page di API dev.to. Untuk blog pribadi ini
         // praktis berarti "semua artikel" dalam satu panggilan.
-        const articles = await devto('/articles/me/published?per_page=1000', key)
+        const articles = await devto(
+            `/articles?username=${encodeURIComponent(USERNAME)}&per_page=1000`,
+            key
+        )
 
         if (!slug) {
             const list = articles
@@ -106,7 +117,7 @@ export default async function handler(req, context) {
 
         // Slug dicocokkan dengan daftar milik sendiri dulu, baru isi lengkapnya
         // diambil lewat id. Dengan begitu /api/blog/<slug orang lain> tidak
-        // bisa dipakai untuk menampilkan artikel yang bukan milik pemilik key.
+        // bisa dipakai untuk menampilkan artikel milik akun lain.
         const hit = articles.find((article) => article.slug === slug)
         if (!hit) return json({ error: 'not_found' }, 404, false)
 
@@ -114,8 +125,7 @@ export default async function handler(req, context) {
         return json({ article: detail(full) }, 200, true)
     } catch (err) {
         console.error(err)
-        const status = err.status === 401 ? 500 : 502
-        return json({ error: 'upstream' }, status, false)
+        return json({ error: 'upstream' }, 502, false)
     }
 }
 
