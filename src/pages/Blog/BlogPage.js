@@ -21,7 +21,7 @@ function BlogPage() {
     const { status, data: articles } = useBlogList()
 
     return (
-        <div>
+        <div className='blogFrame'>
             <Helmet>
                 <title>
                     Blog | {headerData.shortName}
@@ -51,7 +51,12 @@ function BlogPage() {
                                 className='section-head__note'
                                 delay={0.15}
                             >
-                                {articles.length} {t('blog.count')}
+                                {articles.length}{' '}
+                                {t(
+                                    articles.length === 1
+                                        ? 'blog.countOne'
+                                        : 'blog.count'
+                                )}
                             </Wipe>
                         )}
                     </div>

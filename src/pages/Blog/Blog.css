@@ -1,5 +1,20 @@
 /* ---- Page frame (sama dengan halaman Proyek) ------------------------- */
 
+/* Halaman blog sering pendek (sedikit artikel, atau masih memuat). Tanpa
+   ini footer ikut naik ke tengah layar dan menyisakan bidang kosong di
+   bawahnya. Halaman dibuat minimal setinggi layar, dan <main> yang
+   mengisi sisanya, jadi footer selalu menempel di dasar. */
+.blogFrame {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100svh;
+}
+
+.blogFrame > main {
+    flex: 1 0 auto;
+}
+
 .blogPage {
     padding-top: 2.5rem;
 }

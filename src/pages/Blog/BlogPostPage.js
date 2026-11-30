@@ -50,7 +50,7 @@ function BlogPostPage() {
     }, [article])
 
     return (
-        <div>
+        <div className='blogFrame'>
             <Helmet>
                 <title>
                     {article ? article.title : 'Blog'} |{' '}

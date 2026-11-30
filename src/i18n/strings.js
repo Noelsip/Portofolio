@@ -58,6 +58,7 @@ export const uiStrings = {
         id: 'Tulisan tentang membangun produk, mengujinya, dan hal yang saya pelajari di sepanjang jalan.',
     },
     'blog.count': { en: 'articles', id: 'artikel' },
+    'blog.countOne': { en: 'article', id: 'artikel' },
     'blog.minRead': { en: 'min read', id: 'menit baca' },
     'blog.loading': { en: 'Loading articles', id: 'Memuat artikel' },
     'blog.loadingPost': { en: 'Loading article', id: 'Memuat artikel' },
