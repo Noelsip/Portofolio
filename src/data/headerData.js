@@ -1,4 +1,4 @@
-import resume from '../assets/pdf/Resume_Noel1.pdf'
+import resume from '../assets/pdf/Noel_Sipayung_Resume-v2.pdf'
 
 // Field yang berupa objek { en, id } diterjemahkan lewat `pick` dari
 // LanguageContext. Yang ditulis sebagai string biasa memang sama di kedua
