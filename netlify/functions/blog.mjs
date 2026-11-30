@@ -18,8 +18,15 @@
 
 const API = 'https://dev.to/api'
 const USERNAME = process.env.DEVTO_USERNAME || 'noelsip'
-const CDN_TTL = 300 // 5 menit
-const CDN_STALE = 60 * 60 * 24 * 7 // boleh pakai versi lama seminggu kalau dev.to sedang down
+// Dibuat pendek supaya artikel baru (atau judul yang diganti) cepat muncul.
+// Hard refresh di browser tidak menembus cache CDN, jadi angka inilah yang
+// menentukan berapa lama penulis harus menunggu. Dengan 60 detik, dev.to
+// paling banyak dipanggil sekali per menit, masih jauh dari batasnya.
+const CDN_TTL = 60
+// Setelah TTL habis, satu pengunjung masih boleh menerima versi lama sambil
+// CDN mengambil yang baru di belakang. Dulu seminggu, yang membuat pengunjung
+// pertama setelah lama sepi bisa melihat daftar yang sudah sangat basi.
+const CDN_STALE = 60
 
 // API v1 Forem meminta header Accept ini.
 const ACCEPT = 'application/vnd.forem.api-v1+json'

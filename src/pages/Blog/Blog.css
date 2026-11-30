@@ -209,8 +209,15 @@
 
 /* ---- Article ---------------------------------------------------------- */
 
-.post {
+/* Kolom baca di tengah layar. Lebarnya dijaga sekitar 70 sampai 75 karakter
+   per baris supaya nyaman dibaca; di layar yang lebih sempit kolomnya
+   mengikuti lebar shell. Tautan kembali ikut diletakkan di kolom yang sama
+   supaya garis kirinya sejajar dengan judul. */
+.post,
+.blogPage--post .blogPage__back {
+    width: 100%;
     max-width: 760px;
+    margin-inline: auto;
 }
 
 .post__head {

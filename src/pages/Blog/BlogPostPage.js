@@ -62,7 +62,7 @@ function BlogPostPage() {
             </Helmet>
 
             <Navbar />
-            <main className='section blogPage'>
+            <main className='section blogPage blogPage--post'>
                 <div className='shell'>
                     <Wipe as='div' className='blogPage__back'>
                         <Link to='/blog' className='blogPage__backLink'>
