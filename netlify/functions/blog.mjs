@@ -51,10 +51,47 @@ function cleanDescription(article) {
     return text
 }
 
-function summary(article) {
+// Alamat artikel di situs diambil dari judulnya ("Motivasi Bisa Dilatih?"
+// -> "motivasi-bisa-dilatih"), bukan dari slug dev.to. Slug dev.to dibuat
+// sekali saat artikel pertama disimpan, jadi tidak ikut berubah kalau
+// judulnya diganti, dan selalu berakhiran kode acak seperti "-4em1".
+function slugify(title) {
+    return String(title || '')
+        .normalize('NFKD')
+        .replace(/[̀-ͯ]/g, '') // buang tanda aksen: é -> e
+        .toLowerCase()
+        .replace(/&/g, ' dan ')
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '')
+        .slice(0, 80)
+        .replace(/-+$/, '')
+}
+
+// Memberi setiap artikel slug dari judulnya. Kalau dua artikel kebetulan
+// berjudul sama, yang terbit lebih dulu mendapat slug polos dan yang
+// berikutnya diberi akhiran -2, -3, dan seterusnya. Urutannya berdasarkan
+// tanggal terbit supaya alamat artikel lama tidak bergeser saat ada artikel
+// baru. Judul tanpa huruf atau angka sama sekali memakai slug dev.to.
+function assignSlugs(articles) {
+    const taken = new Set()
+    const bySlug = new Map()
+    const oldestFirst = [...articles].sort(
+        (a, b) => new Date(a.published_at) - new Date(b.published_at)
+    )
+    for (const article of oldestFirst) {
+        const base = slugify(article.title) || article.slug
+        let slug = base
+        for (let n = 2; taken.has(slug); n += 1) slug = `${base}-${n}`
+        taken.add(slug)
+        bySlug.set(article.id, slug)
+    }
+    return bySlug
+}
+
+function summary(article, slug) {
     return {
         id: article.id,
-        slug: article.slug,
+        slug,
         title: article.title,
         description: cleanDescription(article),
         cover: article.cover_image || null,
@@ -64,9 +101,9 @@ function summary(article) {
     }
 }
 
-function detail(article) {
+function detail(article, slug) {
     return {
-        ...summary(article),
+        ...summary(article, slug),
         canonicalUrl: article.canonical_url || article.url,
         html: article.body_html || '',
     }
@@ -112,9 +149,11 @@ export default async function handler(req, context) {
             key
         )
 
+        const slugs = assignSlugs(articles)
+
         if (!slug) {
             const list = articles
-                .map(summary)
+                .map((article) => summary(article, slugs.get(article.id)))
                 .sort((a, b) => new Date(b.publishedAt) - new Date(a.publishedAt))
             return json({ articles: list }, 200, true)
         }
@@ -122,11 +161,17 @@ export default async function handler(req, context) {
         // Slug dicocokkan dengan daftar milik sendiri dulu, baru isi lengkapnya
         // diambil lewat id. Dengan begitu /api/blog/<slug orang lain> tidak
         // bisa dipakai untuk menampilkan artikel milik akun lain.
-        const hit = articles.find((article) => article.slug === slug)
+        // Slug dev.to yang lama ("hallo-4em1") juga masih diterima, supaya
+        // tautan yang sudah terlanjur dibagikan tidak mati; halamannya lalu
+        // mengganti alamat di browser ke slug judul.
+        const wanted = slug.toLowerCase()
+        const hit =
+            articles.find((article) => slugs.get(article.id) === wanted) ||
+            articles.find((article) => article.slug === wanted)
         if (!hit) return json({ error: 'not_found' }, 404, false)
 
         const full = await devto(`/articles/${hit.id}`, key)
-        return json({ article: detail(full) }, 200, true)
+        return json({ article: detail(full, slugs.get(hit.id)) }, 200, true)
     } catch (err) {
         console.error(err)
         return json({ error: 'upstream' }, 502, false)

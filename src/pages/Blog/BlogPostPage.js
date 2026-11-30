@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { Helmet } from 'react-helmet'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useHistory, useParams } from 'react-router-dom'
 import { FiArrowLeft } from 'react-icons/fi'
 
 import { Footer, Navbar } from '../../components'
@@ -23,6 +23,16 @@ function BlogPostPage() {
     const { t, lang } = useLang()
     const { status, data: article } = useBlogPost(slug)
     const bodyRef = useRef(null)
+    const history = useHistory()
+
+    // Artikel yang dibuka lewat alamat lama (slug dev.to, atau huruf besar)
+    // dipindahkan ke alamat resminya tanpa menambah riwayat, jadi tombol
+    // kembali di browser tidak memantul ke alamat lama.
+    useEffect(() => {
+        if (article?.slug && article.slug !== slug) {
+            history.replace(`/blog/${article.slug}`)
+        }
+    }, [article, slug, history])
 
     // Tautan di dalam artikel selalu dibuka di tab baru: pembaca yang
     // mengeklik referensi tidak kehilangan posisinya di halaman ini.

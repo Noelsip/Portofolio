@@ -28,6 +28,16 @@ async function load(path) {
                     status: res.status,
                 })
             }
+            // Artikel yang dibuka lewat alamat lama ikut disimpan di bawah
+            // alamat resminya, supaya pengalihan di BlogPostPage tidak
+            // memicu request kedua untuk artikel yang sama.
+            const canonical = body.article?.slug
+            if (canonical) {
+                const canonicalPath = `${ENDPOINT}/${encodeURIComponent(canonical)}`
+                if (canonicalPath !== path) {
+                    cache.set(canonicalPath, Promise.resolve(body))
+                }
+            }
             return body
         })
         .catch((err) => {
