@@ -154,14 +154,22 @@
     background: var(--paper);
     border-bottom: 1px solid var(--rule);
     padding: 1.5rem var(--gutter) 2.25rem;
-    transform: translateY(-105%);
-    transition: transform 0.45s var(--ease);
+    /* Panel berangkat dari `top: 72px`, jadi geserannya harus setinggi panel
+       ditambah tinggi navbar. Dengan -105% saja, ujung bawahnya masih
+       menyembul di atas layar dan menutupi tombol burger. `visibility`
+       menyusul setelah animasi tutup selesai supaya panel benar-benar hilang
+       (dan tidak terbaca pembaca layar) saat tertutup. */
+    transform: translateY(calc(-100% - 80px));
+    visibility: hidden;
+    transition: transform 0.45s var(--ease), visibility 0s linear 0.45s;
     max-height: calc(100vh - 72px);
     overflow-y: auto;
 }
 
 .nav__panel.is-open {
     transform: translateY(0);
+    visibility: visible;
+    transition: transform 0.45s var(--ease), visibility 0s;
 }
 
 .nav__panelLinks {

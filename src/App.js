@@ -1,7 +1,7 @@
 import { BrowserRouter as Router, Route, Switch, Redirect } from 'react-router-dom';
 import { MotionConfig } from 'motion/react';
 
-import { Main, ProjectsPage } from './pages'
+import { Main, ProjectsPage, BlogPage, BlogPostPage } from './pages'
 import { BackToTop, Cursor } from './components'
 import RouteScroll, { SECTION_BY_PATH, PROJECT_PATHS } from './utils/RouteScroll'
 import FullScreen from './components/FullScreen/FullScreen';
@@ -27,6 +27,9 @@ function App() {
               {/* Proyek punya halamannya sendiri, jadi harus dicocokkan
                   lebih dulu daripada path beranda. */}
               <Route path={PROJECT_PATHS} exact component={ProjectsPage} />
+              {/* Artikel datang dari dev.to lewat netlify/functions/blog.mjs. */}
+              <Route path="/blog" exact component={BlogPage} />
+              <Route path="/blog/:slug" exact component={BlogPostPage} />
               {/* Sisanya merender beranda; RouteScroll yang memindahkan
                   posisi ke section yang sesuai. */}
               <Route path={SECTION_PATHS} exact component={Main} />

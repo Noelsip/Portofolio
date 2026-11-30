@@ -5,8 +5,8 @@ export const uiStrings = {
     // ---- Navbar --------------------------------------------------------
     'nav.about': { en: 'About', id: 'Tentang' },
     'nav.skills': { en: 'What I Do', id: 'Keahlian' },
-    'nav.work': { en: 'Work', id: 'Proyek' },
     'nav.experience': { en: 'Experience', id: 'Pengalaman' },
+    'nav.blog': { en: 'Blog', id: 'Blog' },
     'nav.contact': { en: 'Contact', id: 'Kontak' },
     'nav.cv': { en: 'CV', id: 'CV' },
     'nav.downloadCv': { en: 'Download CV', id: 'Unduh CV' },
@@ -50,6 +50,35 @@ export const uiStrings = {
     },
     'projects.otherTitle': { en: 'other projects', id: 'proyek lain' },
     'projects.back': { en: 'Back to home', id: 'Kembali ke beranda' },
+
+    // ---- Blog ----------------------------------------------------------
+    'blog.title': { en: 'blog', id: 'blog' },
+    'blog.lede': {
+        en: 'What I publish on DEV, collected here. Each article links back to the original, where the comments live.',
+        id: 'Tulisan yang saya terbitkan di DEV, dikumpulkan di sini. Tiap artikel menautkan ke versi aslinya, tempat komentar berada.',
+    },
+    'blog.count': { en: 'articles', id: 'artikel' },
+    'blog.minRead': { en: 'min read', id: 'menit baca' },
+    'blog.loading': { en: 'Loading articles', id: 'Memuat artikel' },
+    'blog.loadingPost': { en: 'Loading article', id: 'Memuat artikel' },
+    'blog.empty': {
+        en: 'No articles yet. The first one is on its way.',
+        id: 'Belum ada artikel. Yang pertama sedang ditulis.',
+    },
+    'blog.error': {
+        en: 'The articles could not be loaded right now. Try again in a moment.',
+        id: 'Artikel belum bisa dimuat sekarang. Coba lagi sebentar lagi.',
+    },
+    'blog.missing': {
+        en: 'This article does not exist, or it has been taken down.',
+        id: 'Artikel ini tidak ada, atau sudah diturunkan.',
+    },
+    'blog.retry': { en: 'Try again', id: 'Coba lagi' },
+    'blog.back': { en: 'All articles', id: 'Semua artikel' },
+    'blog.backHome': { en: 'Back to home', id: 'Kembali ke beranda' },
+    'blog.onDev': { en: 'Read and comment on DEV', id: 'Baca dan beri komentar di DEV' },
+    'blog.reactions': { en: 'reactions', id: 'reaksi' },
+    'blog.comments': { en: 'comments', id: 'komentar' },
 
     'project.view': { en: 'Visit', id: 'Lihat' },
     'project.code': { en: 'Code', id: 'Kode' },

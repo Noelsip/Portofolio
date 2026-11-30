@@ -9,11 +9,15 @@ import './Navbar.css';
 // Urutannya mengikuti urutan section di beranda, jadi navbar bisa dibaca
 // sebagai ringkasan isi situs. Path ditulis dalam bahasa Inggris karena itu
 // bahasa default; alamat Indonesia yang lama tetap diterima oleh RouteScroll.
+//
+// Proyek sengaja tidak punya tautan sendiri di sini: orang sampai ke sana
+// lewat tombol di hero dan "Lihat semua proyek" di beranda. Blog halaman
+// tersendiri, jadi ditaruh setelah section beranda dan sebelum Kontak.
 const navItems = [
     { key: 'nav.about', to: '/about' },
     { key: 'nav.skills', to: '/skills' },
-    { key: 'nav.work', to: '/projects' },
     { key: 'nav.experience', to: '/experience' },
+    { key: 'nav.blog', to: '/blog' },
     { key: 'nav.contact', to: '/contact' },
 ];
 

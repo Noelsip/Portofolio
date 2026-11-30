@@ -20,12 +20,13 @@ import healthalkLogo from '../assets/png/products/healthalk-logo.webp'
 // `featured`     = tampil besar di beranda dan di baris atas halaman Proyek.
 // `categories`   = dipakai filter. Satu proyek boleh masuk lebih dari satu.
 // `contribution` = daftar poin kerja nyata, disembunyikan di balik toggle
-//                  "Lihat kontribusi" di kartu. Untuk lima proyek yang di PDF
-//                  Portfolio (Noel_Sipayung_Portfolio.pdf) punya bagian
-//                  CONTRIBUTION eksplisit, poinnya dikutip dari situ apa
-//                  adanya. Proyek lain belum punya rincian sebesar itu di PDF
-//                  manapun, jadi poinnya diturunkan dari kalimat `desc` yang
-//                  sudah ada supaya tetap tidak ada klaim baru yang dikarang.
+//                  "Lihat kontribusi" di kartu. Proyek yang ada di resume
+//                  (Noel_Sipayung_Resume-v2.pdf: Normi Chat, Agentic LMS,
+//                  Healthalk, Khrena, Unocoffee, FiNot) memakai poin resume
+//                  itu apa adanya untuk versi Inggris. Healthify, Well Track,
+//                  MiTa, dan PJLI masih memakai poin dari PDF Portfolio lama.
+//                  Sisanya diturunkan dari kalimat `desc` supaya tidak ada
+//                  klaim baru yang dikarang.
 //
 // `tags` sengaja tidak diterjemahkan: istilahnya dipakai apa adanya di kedua
 // bahasa, dan menerjemahkannya justru membuat kartu sulit dipindai perekrut.
@@ -88,12 +89,12 @@ export const projectsData = [
         },
         contribution: {
             en: [
-                'Set the product requirements for the tournament registration and staged prize disbursement flow.',
-                'Tested the payment path end to end before release.',
+                'Wrote the product requirements for tournament registration and staged prize disbursement for games such as Valorant, Mobile Legends, and Counter-Strike 2.',
+                'Tested the payment flow end to end before release.',
             ],
             id: [
-                'Menyusun kebutuhan produk untuk alur pendaftaran turnamen dan pencairan hadiah bertahap.',
-                'Menguji alur pembayaran secara menyeluruh sebelum dirilis.',
+                'Menyusun requirement produk untuk pendaftaran turnamen dan pencairan hadiah bertahap untuk game seperti Valorant, Mobile Legends, dan Counter-Strike 2.',
+                'Menguji alur pembayaran secara end to end sebelum rilis.',
             ],
         },
         tags: ['Product Requirement', 'Payment Flow QA', 'Tournament Rules'],
@@ -127,12 +128,12 @@ export const projectsData = [
         },
         contribution: {
             en: [
-                'Mapped the operational problems happening on the ground for a roaming coffee service.',
-                'Turned those field problems into use cases that became the basis for the software built.',
+                'Helped map the operational problems riders faced in the field and turned them into use cases.',
+                'Analyzed the requirements for the rider locator and digital menu, which became the basis for the software the team built.',
             ],
             id: [
-                'Memetakan masalah operasional yang terjadi di lapangan untuk layanan kopi keliling ini.',
-                'Menerjemahkan masalah lapangan tersebut menjadi use case yang menjadi dasar perangkat lunak yang dibangun.',
+                'Membantu memetakan masalah operasional yang dihadapi rider di lapangan dan menerjemahkannya menjadi use case.',
+                'Menganalisis requirement untuk rider locator dan menu digital, yang menjadi dasar perangkat lunak yang dibangun tim.',
             ],
         },
         tags: ['Use Case Mapping', 'Requirement Analysis', 'Problem Discovery'],
@@ -161,14 +162,16 @@ export const projectsData = [
         },
         contribution: {
             en: [
-                'Defined the product concept, from requirements through user flow.',
-                'Managed the build so it stayed on plan and on schedule.',
-                'Tested the product before it was released to the public.',
+                'Defined the product concept and requirements for a web group chat where one shared AI, called with @normi, answers questions and summarizes discussions for the whole group.',
+                'Designed the user flows for sign-in, group chat, AI mentions, and credit purchases.',
+                'Set the development timeline and tracked the team’s progress against it.',
+                'Tested the app before public release, reported defects to the developers, and verified the fixes.',
             ],
             id: [
-                'Mengonsep produk mulai dari requirement hingga userflow.',
-                'Mengelola pengerjaan agar tetap sesuai rencana dan waktu.',
-                'Menguji produk sebelum dirilis ke publik.',
+                'Menyusun konsep dan requirement produk untuk web group chat tempat satu AI bersama, yang dipanggil dengan @normi, menjawab pertanyaan dan merangkum diskusi untuk seluruh anggota grup.',
+                'Merancang userflow untuk login, obrolan grup, mention AI, dan pembelian kredit.',
+                'Menetapkan timeline pengembangan dan memantau progres tim terhadap timeline tersebut.',
+                'Menguji aplikasi sebelum rilis publik, melaporkan defect ke developer, dan memverifikasi perbaikannya.',
             ],
         },
         tags: ['Product Requirement', 'User Flow', 'Release Testing'],
@@ -202,16 +205,16 @@ export const projectsData = [
         },
         contribution: {
             en: [
-                'Prepared the product requirements and user flow.',
-                'Designed the agentic workflow concept behind the assistant.',
-                'Broke the work into team tasks and milestones, and kept the build aligned with the concept.',
-                'Tested the product before the final presentation.',
+                'Wrote the requirements and user flows for an AI assistant that helps draft learning content from a course’s semester plan (RPS).',
+                'Designed the agentic workflow concept that the AI features were built on.',
+                'Split the work into tasks and milestones for each team member and checked that the build matched the concept.',
+                'Tested the application before the final presentation and reported issues to the team.',
             ],
             id: [
-                'Menyiapkan requirement dan userflow produk.',
-                'Merancang konsep agentic workflow yang menjadi dasar asisten.',
-                'Membagi pekerjaan menjadi task tim dan milestone, serta memastikan pengerjaan sesuai konsep.',
-                'Menguji produk sebelum presentasi akhir.',
+                'Menyusun requirement dan userflow untuk asisten AI yang membantu menyusun konten pembelajaran dari RPS (Rencana Pembelajaran Semester) mata kuliah.',
+                'Merancang konsep agentic workflow yang menjadi dasar fitur AI-nya.',
+                'Membagi pekerjaan menjadi task dan milestone untuk tiap anggota tim, lalu memeriksa hasil pengerjaan sesuai konsep.',
+                'Menguji aplikasi sebelum presentasi akhir dan melaporkan masalah ke tim.',
             ],
         },
         tags: ['Agentic Workflow', 'Product Requirement', 'Milestone Planning'],
@@ -243,14 +246,14 @@ export const projectsData = [
         },
         contribution: {
             en: [
-                'Turned the team’s opening brainstorm into the product concept and requirements before the build began.',
-                'Divided the tasks so the product was finished within the 24 hour window.',
-                'Delivered the pitch at the final presentation, where the team placed third.',
+                'Wrote the product concept and requirements based on the team’s opening brainstorm. The app links symptom reporting, research-backed health information, a summary for the doctor, and prescription explanations.',
+                'Divided tasks across the team to finish the product within 24 hours.',
+                'Pitched the product at the final presentation, where the team placed third.',
             ],
             id: [
-                'Menyusun konsep dan requirement produk dari hasil brainstorming awal tim sebelum mulai dikerjakan.',
-                'Membagi tugas agar produk selesai dalam waktu 24 jam.',
-                'Membawakan pitching di presentasi akhir, dan tim meraih juara 3.',
+                'Menyusun konsep dan requirement produk berdasarkan hasil brainstorming awal tim. Aplikasinya menghubungkan pelaporan keluhan, informasi kesehatan berbasis riset, ringkasan untuk dokter, dan penjelasan resep.',
+                'Membagi tugas ke seluruh tim agar produk selesai dalam 24 jam.',
+                'Membawakan pitching produk di presentasi akhir, dan tim meraih juara 3.',
             ],
         },
         tags: ['Product Requirement', 'Task Planning', 'Pitching'],
@@ -315,14 +318,12 @@ export const projectsData = [
         },
         contribution: {
             en: [
-                'Tested transaction recording workflows using various input formats.',
-                'Verified transaction categorisation and financial tracking functionality.',
-                'Evaluated conversational response accuracy and documented inconsistencies during feature validation.',
+                'Designed the logging flow, where users record income or expenses by typing one sentence, and set feature priorities for each version.',
+                'Tested how accurately the app recorded and categorized free-form input, and documented the inconsistencies.',
             ],
             id: [
-                'Menguji alur pencatatan transaksi dengan berbagai format masukan.',
-                'Memverifikasi fungsi kategorisasi transaksi dan pencatatan keuangan.',
-                'Mengevaluasi akurasi respons percakapan dan mendokumentasikan ketidaksesuaian selama validasi fitur.',
+                'Merancang alur pencatatan, tempat pengguna mencatat pemasukan atau pengeluaran cukup dengan mengetik satu kalimat, dan menetapkan prioritas fitur tiap versi.',
+                'Menguji seberapa akurat aplikasi mencatat dan mengategorikan masukan bebas, serta mendokumentasikan ketidaksesuaiannya.',
             ],
         },
         tags: ['Product Requirement', 'UX Flow', 'Functional Testing'],
