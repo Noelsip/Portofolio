@@ -54,9 +54,6 @@ function summary(article) {
         publishedAt: article.published_at,
         readingTime: article.reading_time_minutes || null,
         tags: toTags(article),
-        reactions: article.public_reactions_count ?? 0,
-        comments: article.comments_count ?? 0,
-        url: article.url,
     }
 }
 

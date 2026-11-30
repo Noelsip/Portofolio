@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { Helmet } from 'react-helmet'
 import { Link, useParams } from 'react-router-dom'
-import { FiArrowLeft, FiArrowUpRight } from 'react-icons/fi'
+import { FiArrowLeft } from 'react-icons/fi'
 
 import { Footer, Navbar } from '../../components'
 import Wipe from '../../components/Motion/Wipe'
@@ -14,9 +14,9 @@ import './Blog.css'
  * Satu artikel dev.to. Isinya `body_html` dari dev.to apa adanya, jadi gaya
  * di `.prose` (Blog.css) yang menyesuaikannya dengan tampilan situs.
  *
- * Versi aslinya tetap di dev.to: canonical diarahkan ke sana supaya mesin
- * pencari tidak menganggap halaman ini salinan, dan komentar tetap terkumpul
- * di satu tempat.
+ * Halaman ini sengaja tidak menyebut dev.to sama sekali. Satu-satunya jejak
+ * yang tersisa tidak terlihat pembaca: canonical diarahkan ke versi aslinya
+ * supaya mesin pencari tidak menganggap halaman ini salinan.
  */
 function BlogPostPage() {
     const { slug } = useParams()
@@ -145,20 +145,10 @@ function BlogPostPage() {
                             />
 
                             <footer className='post__foot'>
-                                <a
-                                    href={article.url}
-                                    target='_blank'
-                                    rel='noreferrer'
-                                    className='post__devLink'
-                                >
-                                    {t('blog.onDev')}
-                                    <FiArrowUpRight aria-hidden='true' />
-                                </a>
-                                <span className='post__stats'>
-                                    {article.reactions} {t('blog.reactions')}
-                                    {' · '}
-                                    {article.comments} {t('blog.comments')}
-                                </span>
+                                <Link to='/blog' className='post__nextLink'>
+                                    <FiArrowLeft aria-hidden='true' />
+                                    {t('blog.back')}
+                                </Link>
                             </footer>
                         </article>
                     )}

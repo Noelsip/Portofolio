@@ -54,8 +54,8 @@ export const uiStrings = {
     // ---- Blog ----------------------------------------------------------
     'blog.title': { en: 'blog', id: 'blog' },
     'blog.lede': {
-        en: 'What I publish on DEV, collected here. Each article links back to the original, where the comments live.',
-        id: 'Tulisan yang saya terbitkan di DEV, dikumpulkan di sini. Tiap artikel menautkan ke versi aslinya, tempat komentar berada.',
+        en: 'Writing on building products, testing them, and what I learn along the way.',
+        id: 'Tulisan tentang membangun produk, mengujinya, dan hal yang saya pelajari di sepanjang jalan.',
     },
     'blog.count': { en: 'articles', id: 'artikel' },
     'blog.minRead': { en: 'min read', id: 'menit baca' },
@@ -76,9 +76,6 @@ export const uiStrings = {
     'blog.retry': { en: 'Try again', id: 'Coba lagi' },
     'blog.back': { en: 'All articles', id: 'Semua artikel' },
     'blog.backHome': { en: 'Back to home', id: 'Kembali ke beranda' },
-    'blog.onDev': { en: 'Read and comment on DEV', id: 'Baca dan beri komentar di DEV' },
-    'blog.reactions': { en: 'reactions', id: 'reaksi' },
-    'blog.comments': { en: 'comments', id: 'komentar' },
 
     'project.view': { en: 'Visit', id: 'Lihat' },
     'project.code': { en: 'Code', id: 'Kode' },

@@ -245,7 +245,7 @@
     border-top: 2px solid var(--ink);
 }
 
-.post__devLink {
+.post__nextLink {
     display: inline-flex;
     align-items: center;
     gap: 0.6rem;
@@ -256,14 +256,9 @@
     transition: gap 0.3s var(--ease), color 0.25s var(--ease);
 }
 
-.post__devLink:hover {
+.post__nextLink:hover {
     gap: 0.9rem;
     color: var(--accent);
-}
-
-.post__stats {
-    font-size: 0.8rem;
-    color: var(--ink-35);
 }
 
 /* ---- Prose: isi body_html dari dev.to ---------------------------------- */
