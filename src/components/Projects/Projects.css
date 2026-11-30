@@ -298,6 +298,84 @@
     color: var(--ink-60);
 }
 
+/* ---- Contribution -------------------------------------------------------
+   Sama bentuk dashnya dengan .exp__points di Experience, supaya "poin kerja
+   nyata" kebaca sebagai satu jenis konten yang sama di seluruh situs,
+   bukan komponen baru yang asing. */
+
+.project__contribution {
+    margin-top: 1.25rem;
+}
+
+.project__contribToggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--ink);
+    transition: color 0.25s var(--ease);
+}
+
+.project__contribToggle:hover,
+.project__contribToggle:focus-visible {
+    color: var(--accent);
+}
+
+.project__contribIcon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.15rem;
+    height: 1.15rem;
+    flex: none;
+    border: 1px solid var(--ink-35);
+    border-radius: 50%;
+    font-size: 0.75rem;
+    line-height: 1;
+    transition: transform 0.3s var(--ease), border-color 0.25s var(--ease);
+}
+
+.project__contribToggle:hover .project__contribIcon,
+.project__contribToggle[aria-expanded='true'] .project__contribIcon {
+    border-color: var(--accent);
+}
+
+.project__contribToggle[aria-expanded='true'] .project__contribIcon {
+    transform: rotate(45deg);
+}
+
+.project__contribList {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0 0;
+    display: grid;
+    gap: 0.6rem;
+    max-width: 46ch;
+}
+
+.project__contribList li {
+    position: relative;
+    padding-left: 1.5rem;
+    font-size: 0.88rem;
+    line-height: 1.65;
+    color: var(--ink-60);
+}
+
+.project__contribList li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.62em;
+    width: 14px;
+    height: 2px;
+    background: var(--accent);
+}
+
 .project__links {
     display: flex;
     gap: 1.75rem;

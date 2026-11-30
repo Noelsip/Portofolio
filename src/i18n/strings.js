@@ -33,8 +33,8 @@ export const uiStrings = {
     // ---- Projects ------------------------------------------------------
     'projects.homeTitle': { en: 'selected work', id: 'karya pilihan' },
     'projects.homeLede': {
-        en: 'Four projects that together cover what I actually do: shaping a product, building it, and testing someone else’s before it ships.',
-        id: 'Empat proyek yang bersama-sama mewakili apa yang benar-benar saya kerjakan: merancang produk, membangunnya, dan menguji milik orang lain sebelum diserahkan.',
+        en: 'Five projects that together cover what I actually do: shaping a product, building it, and testing someone else’s before it ships.',
+        id: 'Lima proyek yang bersama-sama mewakili apa yang benar-benar saya kerjakan: merancang produk, membangunnya, dan menguji milik orang lain sebelum diserahkan.',
     },
     'projects.viewAll': { en: 'See all projects', id: 'Lihat semua proyek' },
 
@@ -54,6 +54,14 @@ export const uiStrings = {
     'project.view': { en: 'Visit', id: 'Lihat' },
     'project.code': { en: 'Code', id: 'Kode' },
     'project.preview': { en: 'Preview of', id: 'Tampilan' },
+    'project.showContribution': {
+        en: 'View contribution',
+        id: 'Lihat kontribusi',
+    },
+    'project.hideContribution': {
+        en: 'Hide contribution',
+        id: 'Sembunyikan kontribusi',
+    },
 
     // ---- Experience ----------------------------------------------------
     'experience.title': { en: 'experience', id: 'pengalaman' },
